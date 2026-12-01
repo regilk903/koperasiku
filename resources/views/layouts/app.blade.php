@@ -179,6 +179,10 @@
     $menuAngsuran = Route::has('angsuran.index');
     $menuUser = $isAdmin && Route::has('users.index') && view()->exists('users.index');
     $laporanOpen = request()->routeIs('laporan.*');
+
+    // Ganti nomor default di bawah dengan nomor WA admin Anda (format 628xxxxxxxxxx)
+    $waAdminNumber = preg_replace('/[^0-9]/', '', config('services.whatsapp.admin_number', '6281234567890'));
+    $waAdminText = urlencode('Halo Admin KoperasiKu, saya ingin menghubungi terkait aplikasi.');
 @endphp
 <div class="wrapper">
 
@@ -320,6 +324,15 @@
                             </a>
                         </li>
                     @endif
+
+                    {{-- KONTAK & MEDIA SOSIAL --}}
+                    <li class="nav-header">KONTAK &amp; MEDIA SOSIAL</li>
+                    <li class="nav-item">
+                        <a href="https://wa.me/{{ $waAdminNumber }}?text={{ $waAdminText }}" target="_blank" rel="noopener noreferrer" class="nav-link">
+                            <i class="nav-icon fab fa-whatsapp text-success"></i>
+                            <p>Whatsapp Admin</p>
+                        </a>
+                    </li>
 
                     {{-- USER / ANGGOTA --}}
                     @if($isUser && Route::has('transaksi.saya'))

@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -8,19 +9,24 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->string('role', 30)
-                  ->default('anggota')
-                  ->index();
-            $table->boolean('is_active')->default(true);
-        });
+        if (!Schema::hasColumn('users', 'role')) {
+            Schema::table('users', function (Blueprint $table) {
+                $table->string('role', 30)
+                    ->default('anggota')
+                    ->index();
+            });
+        }
+
+        if (!Schema::hasColumn('users', 'is_active')) {
+            Schema::table('users', function (Blueprint $table) {
+                $table->boolean('is_active')->default(true);
+            });
+        }
     }
 
     public function down(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->dropIndex(['role']);
-            $table->dropColumn(['role', 'is_active']);
-        });
+        // Tidak menghapus kolom yang mungkin sudah ada
+        // sebelum migration ini dijalankan.
     }
 };
